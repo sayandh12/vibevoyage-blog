@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+{%block content%}
+
+<link rel="stylesheet" href="/static/css/adddetail.css">
+
+<main class="admin-container2">
+    <h1 class="page-title2">Create New Blog Detail Post</h1>
+    
+    <div class="blog-form-card2">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group2">
+                {{form}}
+
+            </div>
+            
+            <button type="submit" class="submit-btn2">Publish Blog</button>
+        </form>
+    </div>
+</main>
+
+{%endblock%}

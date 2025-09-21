@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="/static/css/header.css">
+<header class="vv-header">
+  <div class="vv-container">
+    <div class="vv-left">
+      <a href="{% url 'home' %}" class="vv-logo">Vibe<span>Voyage</span></a>
+    </div>
+
+    <nav class="vv-nav">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <!-- <a href="#">Food</a>
+      <a href="#">Travel</a>
+      <a href="#">Movies</a> -->
+    </nav>
+
+    <div class="vv-right">
+      <!-- <input type="text" placeholder="Search..." class="vv-search" /> -->
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="vv-btn logout">Profile</a>
+        <a href="{% url 'logout' %}" class="vv-btn logout">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="vv-btn">Login</a>
+        <a href="{% url 'register' %}" class="vv-btn signup">Sign Up</a>
+      {% endif %}
+    </div>
+
+    <div class="vv-toggle" onclick="toggleMenu()">☰</div>
+  </div>
+</header>
+<script>
+  function toggleMenu() {
+    document.querySelector('.vv-nav').classList.toggle('show');
+    document.querySelector('.vv-right').classList.toggle('show');
+  }
+</script>

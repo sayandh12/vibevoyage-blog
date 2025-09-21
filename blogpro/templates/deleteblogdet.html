@@ -1,0 +1,23 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<form id="deleteForm" method="post" action="{% url 'deleteblogdet' blog.id%}">
+    {%csrf_token%}
+    <button type="submit" class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+</form>
+<script>
+    function confirmDelete(){
+        Swal.fire({
+            title:'Are you sure?',
+            text:'This action cannot be undone!',
+            icon:'warning',
+            showCancelButton: true,
+            confirmButtonColor:'#d33',
+            confirmButtonText:'#3085d6',
+            cancelButtonText:'Cancel'
+        }).then((result) =>{
+            if (result.isConfirmed){
+                document.getElementById('deleteForm').submit();
+            }
+        });
+    }
+</script>

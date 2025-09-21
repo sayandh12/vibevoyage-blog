@@ -1,0 +1,67 @@
+.success-main {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #2c3e50, #4ca1af);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 60px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+.icon {
+    font-size: 50px;
+    color: #00ff88;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.home-btn {
+    margin-top: 20px;
+    display: inline-block;
+    text-decoration: none;
+    background: #00ff88;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    color: #000;
+    transition: background 0.3s ease;
+}
+
+.home-btn:hover {
+    background: #00cc70;
+}
+
+@keyframes fadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

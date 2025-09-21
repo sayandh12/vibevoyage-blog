@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<link rel="stylesheet" href="/static/css/blog_success.css">
+
+<div class="success-main">
+    <div class="success-wrapper">
+        <div class="glass-card">
+            <span class="material-symbols-outlined icon">check_circle</span>
+            <h2>Blog Successfully Added</h2>
+            <a class="home-btn" href="{% url 'home' %}">Go to Home</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

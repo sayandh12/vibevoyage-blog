@@ -1,0 +1,103 @@
+{%extends 'base.html'%}
+{%block content%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Inspiring Stories from Every Corner</h1>
+                <p>Discover captivating travel adventures, culinary delights, sports highlights, and cinematic experiences all in one place.</p>
+                <!-- <div class="hero-btns">
+                    <a href="#" class="btn">Explore Destinations</a>
+                    <a href="#" class="btn btn-outline">Read Stories</a>
+                </div> -->
+            </div>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    <div class="main-category">
+        <div class="categories">
+    
+            {% if user.is_superuser %}
+                {%for i in blog%}
+    
+                    <div class="card">
+                        <img src="/blogapp/{{i.blog_img}}">
+                        <h3>{{i.blog_name}}</h3>
+                        <p>{{i.blog_desc}}</p>
+                        <div class="options">
+                            <a class="opt-view view-blog-link" href="{% url 'category' i.id %}">View Blog</a>
+                            <a class="opt-edts" href="{% url 'editblog' i.id %}">
+                                🖉
+                            </a>
+                            <a class="opt-dlts" href="{% url 'delblog' i.id %}">
+                                🗑️                               
+                            </a>
+
+                            
+                        </div>
+                    </div>
+                {%endfor%}
+            {% elif user.is_authenticated %}
+                {%for i in blog%}
+    
+                    <div class="card">
+                        <img src="/blogapp/{{i.blog_img}}">
+                        <h3>{{i.blog_name}}</h3>
+                        <p>{{i.blog_desc}}</p>
+                        <a class="view-blog-link" href="{% url 'category' i.id %}">View Blog</a>
+                    </div>
+                {%endfor%}
+            {%else%}
+                {%for i in blog%}
+                    <div class="card">
+                        <img src="/blogapp/{{i.blog_img}}">
+                        <h3>{{i.blog_name}}</h3>
+                        <p>{{i.blog_desc}}</p>
+                        <a class="view-blog-link" href="#">View Blog</a>
+                    </div>
+                {%endfor%}
+            {%endif%}
+        </div>
+        {% if user.is_superuser %}
+        <div class="admin-add-btn">
+            <div class="btn-cls">
+                <a class="addtwo" href="{% url 'addblog' %}">
+                    <span class="material-symbols-outlined add-two">
+                        add_circle
+                    </span>
+                </a>
+            </div>
+        </div>
+        {%endif%}
+    </div>
+
+    <!-- Article -->
+    <section class="modern-article-section">
+        <div class="article-card">
+            <h2>Discover Stories That Matter</h2>
+            <p>
+            Dive into a world of curated insights — from hidden travel gems to trending lifestyle hacks, 
+            our bite-sized articles bring inspiration right to your screen.
+            </p>
+            <a href="{% url 'article' %}" class="modern-btn">Explore Now</a>
+        </div>
+    </section>
+
+
+
+    <!-- Newsletter -->
+    <div class="container">
+        <section class="newsletter">
+            <h2>Join Our Community</h2>
+            <p>Subscribe to our newsletter for weekly updates on travel, food, sports, and entertainment</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+{%endblock%}

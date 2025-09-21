@@ -1,0 +1,22 @@
+{%extends 'base.html'%}
+{%block content%}
+
+<link rel="stylesheet" href="/static/css/editblogdet.css">
+
+<main class="admin-container1">
+    <h1 class="page-title1">Edit Blog Category Post</h1>
+    
+    <div class="blog-form-card1">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group1">
+                {{form}}
+
+            </div>
+            
+            <button type="submit" class="submit-btn1">Publish Blog</button>
+        </form>
+    </div>
+</main>
+
+{%endblock%}

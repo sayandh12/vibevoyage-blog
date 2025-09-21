@@ -1,0 +1,35 @@
+{% extends 'base.html'%}
+{%block content%}
+<link rel="stylesheet" href="/static/css/about.css">
+
+    <section class="heros">
+        <div class="container">
+            <h1>About Our Blog</h1>
+            <p>Inspiring stories, expert insights, and a passion for learning.</p>
+        </div>
+    </section>
+
+    <section class="content container">
+        <div class="section">
+            <h2>Who We Are</h2>
+            <p>We are a team of content creators, developers, and thinkers passionate about sharing knowledge with the world. What began as a small side project has grown into a platform for creative expression, practical guidance, and authentic storytelling.</p>
+        </div>
+
+        <div class="section">
+            <h2>What We Believe</h2>
+            <p>We believe content should empower, connect, and spark curiosity. That’s why our blog spans multiple topics—from technology and productivity to wellness and personal growth—always written with integrity and clarity.</p>
+        </div>
+
+        <div class="section">
+            <h2>Our Expertise</h2>
+            <p>Our contributors bring experience from diverse backgrounds: software development, design, marketing, and education. This blend gives our content depth and relevance across industries and interests.</p>
+        </div>
+
+        <div class="section highlight">
+            <h2>Let’s Connect</h2>
+            <p>Have questions, ideas, or want to collaborate? Reach out via our <a href="{% url 'contact' %}">contact page</a>. We’re always open to building new relationships.</p>
+        </div>
+    </section>
+
+
+{%endblock%}

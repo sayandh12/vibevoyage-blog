@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/static/css/profile.css">
+
+<div class="profile-container">
+    <div class="profile-card">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img src="/static/images/avatar.jpg" alt="Profile Picture">
+                <div class="online-status"></div>
+            </div>
+            <h1>{{ pro.user }}</h1>
+            <p class="profile-bio">{{ pro.bio|default:"No bio yet" }}</p>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="profile-info">
+            <div class="info-field">
+                <div class="info-label">
+                    <i class="fas fa-user"></i>
+                    <span>Name</span>
+                </div>
+                <div class="info-value">{{ pro.user }}</div>
+            </div>
+
+            <div class="info-field">
+                <div class="info-label">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </div>
+                <div class="info-value">{{ pro.email }}</div>
+            </div>
+
+            <div class="info-field">
+                <div class="info-label">
+                    <i class="fas fa-phone"></i>
+                    <span>Phone</span>
+                </div>
+                <div class="info-value">{{ pro.phone_no|default:"Not provided" }}</div>
+            </div>
+
+            <div class="info-field">
+                <div class="info-label">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Member Since</span>
+                </div>
+                <div class="info-value">{{ user.date_joined|date:"F Y" }}</div>
+            </div>
+        </div>
+
+        <!-- Edit Button -->
+        <a href="{% url 'proedit' %}" class="edit-btn">
+            <i class="fas fa-edit"></i> Edit Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

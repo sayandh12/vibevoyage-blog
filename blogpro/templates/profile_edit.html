@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/static/css/proedit.css">
+
+<div class="edit-profile-container">
+    <div class="edit-profile-card">
+        <div class="edit-profile-header">
+            <h1><i class="fas fa-user-edit"></i> Edit Profile</h1>
+            <p>Update your personal information</p>
+        </div>
+
+        <form method="post" class="profile-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_bio">
+                    <i class="fas fa-quote-left"></i> Bio
+                </label>
+                {{ form.bio }}
+                <small class="form-hint">Tell us about yourself</small>
+            </div>
+
+            <div class="form-group">
+                <label for="id_email">
+                    <i class="fas fa-envelope"></i> Email
+                </label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_ph_no">
+                    <i class="fas fa-phone"></i> Phone Number
+                </label>
+                {{ form.phone_no }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="{% url 'profile' %}" class="cancel-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

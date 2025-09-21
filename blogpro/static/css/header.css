@@ -1,0 +1,138 @@
+.vv-header {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 15px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.vv-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.vv-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #00ffe7;
+  letter-spacing: 1px;
+}
+
+.vv-logo span {
+  color: white;
+}
+
+.vv-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.vv-nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.vv-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00ffe7;
+  transition: 0.3s ease;
+}
+
+.vv-nav a:hover::after {
+  width: 100%;
+}
+
+.vv-search {
+  padding: 6px 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background-color: #eee;
+  color: black;
+  width: 160px;
+  margin-right: 10px;
+  transition: all 0.3s;
+}
+
+.vv-search:focus {
+  width: 200px;
+}
+
+.vv-btn {
+  background: #00ffe7;
+  color: #000;
+  padding: 6px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-left: 6px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.vv-btn:hover {
+  background: #00c9b7;
+}
+
+.logout {
+  background: #ff4d4d;
+  color: white;
+}
+
+.logout:hover {
+  background: #cc0000;
+}
+
+.vv-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  margin-left: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vv-nav,
+  .vv-right {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .vv-nav.show,
+  .vv-right.show {
+    display: flex;
+  }
+
+  .vv-toggle {
+    display: block;
+  }
+
+  .vv-container {
+    align-items: flex-start;
+  }
+
+  .vv-search {
+    width: 100%;
+  }
+}

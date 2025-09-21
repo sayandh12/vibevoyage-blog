@@ -1,0 +1,46 @@
+.trending-title {
+  font-size: 28px;
+  color: #00f9ff;
+  margin-top: 50px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.trending-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.trending-item {
+  background: #1a1a1a;
+  border-radius: 12px;
+  width: 220px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.trending-item:hover {
+  transform: scale(1.05);
+}
+
+.trending-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.trending-info {
+  padding: 15px;
+  color: #fff;
+  text-align: center;
+}
+
+.trending-info a {
+  text-decoration: none;
+  color: #00f9ff;
+  font-weight: bold;
+}

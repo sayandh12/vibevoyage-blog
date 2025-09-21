@@ -1,0 +1,60 @@
+{%extends 'base.html'%}
+{%block content%}
+
+<link rel="stylesheet" href="/static/css/reg.css">
+
+<div class="register-main">
+    <div class="background-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <div class="register-container">
+        <div class="logo">
+            <h1>VibeVoyage</h1>
+        </div>
+        
+        <div class="register-header">
+            <h2>Registration Form</h2>
+        </div>
+        
+        <form class="register-form" method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                <p class="form-help-text">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="password1">Password</label>
+                <input type="password" id="password1" name="password1" placeholder="Enter your password" required>
+                <ul class="password-requirements">
+                    <li>Your password can't be too similar to your other personal information.</li>
+                    <li>Your password must contain at least 8 characters.</li>
+                    <li>Your password can't be a commonly used password.</li>
+                    <li>Your password can't be entirely numeric.</li>
+                </ul>
+            </div>
+            
+            <div class="form-group">
+                <label for="password2">Password confirmation</label>
+                <input type="password" id="password2" name="password2" placeholder="Confirm your password" required>
+                <p class="form-help-text">Enter the same password as before, for verification.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="Enter your email" required>
+            </div>
+            
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+        
+        <p class="login-link">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+
+{%endblock%}

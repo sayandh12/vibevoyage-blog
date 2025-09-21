@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/css/contact_msg.css">
+
+<div class="user-message">
+
+    <h2>User Messages</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Date</th>
+        </tr>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg.name }}</td>
+            <td>{{ msg.email }}</td>
+            <td>{{ msg.message }}</td>
+            <td>{{ msg.created_at }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No messages yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'home' %}">
+        <button>Go to Home</button>
+    </a>
+</div>
+{% endblock %}
